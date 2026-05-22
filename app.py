@@ -1,6 +1,8 @@
 import streamlit as st
 import joblib
 import pandas as pd
+import os
+import base64
 
 # ---------------- PAGE CONFIG ---------------- #
 st.set_page_config(
@@ -11,6 +13,32 @@ st.set_page_config(
 st.title("👩‍💼 Employee Attrition Prediction System")
 st.markdown("### Predict employee attrition risk using XGBoost Model")
 
+
+def add_bg_from_local(image_file):
+    if not os.path.exists(image_file):
+        st.warning(f"Background image not found: {image_file}")
+        return
+    with open(image_file, "rb") as file:
+        encoded = base64.b64encode(file.read()).decode()
+    st.markdown(
+        f"""
+        <style>
+        .stApp {{
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("data:image/jpg;base64,{encoded}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+current_dir = os.path.dirname(os.path.abspath(__file__))
+image_path = os.path.join(current_dir, "E:\github\Employee_Attrition\images (1).jpeg")
+
+add_bg_from_local(image_path)
 # ---------------- LOAD MODEL ---------------- #
 @st.cache_resource
 def load_model():
